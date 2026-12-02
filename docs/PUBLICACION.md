@@ -5,6 +5,10 @@ no conecta al hosting ni publica. Commit, tag y transferencia quedan para despu�
 de la aprobación del resultado. La pantalla «Under construction» existente se
 mantiene hasta completar la migración y sus comprobaciones.
 
+Estado y pendientes editoriales: [ESTADO-LANZAMIENTO.md](ESTADO-LANZAMIENTO.md).
+Los paquetes nuevos son candidatos para revisión: la indexación permanece
+desactivada y About ES/EN sigue en borrador hasta completar sus textos.
+
 ## Preparación repetible
 
 Con Docker iniciado, desde la raíz del repositorio:
@@ -12,6 +16,7 @@ Con Docker iniciado, desde la raíz del repositorio:
 ```text
 npm run media:audit
 npm run media:optimize
+npm run translations:build
 npm run verify:static
 npm test
 npm run verify
@@ -43,6 +48,8 @@ el comando antes de preparar otra migración de medios.
   local no cambia; tampoco se cambia su URL a producción.
 - `manifest.json`: versiones de WordPress/PHP/plugins, prefijo de tablas,
   conteos de contenido y SHA-256 de cada archivo.
+  Incluye `status: review-candidate` y pendientes editoriales detectables. No
+  reemplaza la revisión humana de títulos, textos y alternativas de imágenes.
 
 Estas carpetas están ignoradas por Git. La base contiene cuentas y hashes de
 contraseñas: se importa por phpMyAdmin, **no se sube a `public_html`**. Las
@@ -107,7 +114,13 @@ npm run release:code -- --url https://bonniestar.art
 
 Produce otro `site-files.tar.gz` con los componentes activos. Revisar el manifiesto,
 respaldar esos directorios en Hostinger y transferirlos mediante el administrador
-de archivos. No reemplazar la base en cada actualización: al comenzar a editar
+de archivos. Extraer desde la raíz del sitio (`public_html`, o la raíz real del
+dominio) y permitir **reemplazar los archivos existentes** cuando el administrador
+lo solicite. Se actualizan los archivos incluidos; no borrar ni reemplazar toda
+la carpeta `wp-content`. La extracción tampoco elimina archivos antiguos ausentes
+del paquete: si una actualización necesita retirarlos, se indicarán expresamente.
+Después, vaciar las cachés de WordPress/Hostinger y revisar el resultado.
+No reemplazar la base en cada actualización: al comenzar a editar
 contenido en producción, la base del hosting pasa a ser la fuente de ese contenido.
 
 GitHub puede guardar releases y generar el paquete de código desde un tag.

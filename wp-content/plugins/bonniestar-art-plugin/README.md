@@ -2,6 +2,16 @@
 
 ## Obras
 
+La preparación de lanzamiento está descrita en `docs/ESTADO-LANZAMIENTO.md`.
+La interfaz ES/EN usa gettext local. El spinner mantiene el anuncio accesible de
+carga y respeta movimiento reducido. Los títulos y descripciones artísticas no
+se traducen automáticamente.
+
+`Ajustes → SEO del sitio` controla metadatos de portada e imagen de redes por
+idioma. Usa la API nativa de ajustes, permisos `manage_options` y biblioteca de
+medios. El canonical de fichas/páginas sigue siendo nativo; hreflang sigue a
+cargo de Polylang. La página About seleccionada solo se enlaza al publicarse.
+
 En el administrador aparece **Obras → Añadir obra**. Se usan título, cuerpo
 (editor de bloques), imagen destacada y revisiones nativos. El panel «Datos de la
 obra» agrega técnica (Óleo, Acrílico, Mixta), medidas e imágenes ordenables desde

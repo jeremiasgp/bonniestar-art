@@ -36,7 +36,7 @@ $failure   = null;
 
 try {
 	$artwork_type = get_post_type_object( ARTWORK_TYPE );
-	$assert( $artwork_type && 'Obras' === $artwork_type->labels->name && $artwork_type->show_in_rest, 'Artwork registration failed.' );
+	$assert( $artwork_type && __( 'Obras', 'bonniestar-art-plugin' ) === $artwork_type->labels->name && $artwork_type->show_in_rest, 'Artwork registration failed.' );
 	$assert( use_block_editor_for_post_type( ARTWORK_TYPE ), 'The native block editor must be available.' );
 	$assert( ! array_intersect( array( 'category', 'post_tag' ), get_object_taxonomies( ARTWORK_TYPE ) ), 'Artworks must not have classification taxonomies.' );
 	$assert( function_exists( 'pll_is_translated_post_type' ) && pll_is_translated_post_type( ARTWORK_TYPE ), 'Polylang must manage artwork translations.' );

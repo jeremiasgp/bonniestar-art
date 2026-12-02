@@ -217,6 +217,24 @@ function artwork_lightbox_attributes( $id ) {
 }
 
 /**
+ * Preserve editorial alt text, preferring a translated media record when present.
+ *
+ * @param int    $image_id Attachment ID.
+ * @param string $fallback Existing non-editorial fallback.
+ * @return string
+ */
+function artwork_image_alt( $image_id, $fallback ) {
+	if ( function_exists( 'pll_current_language' ) && function_exists( 'pll_get_post' ) && pll_current_language() ) {
+		$translated = pll_get_post( $image_id, pll_current_language() );
+		if ( $translated ) {
+			$image_id = $translated;
+		}
+	}
+	$alt = trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
+	return $alt ? $alt : $fallback;
+}
+
+/**
  * Turn an opted-in artwork preview into its own lightbox gallery.
  *
  * Hidden details use an inline placeholder, so full images load only on demand.
@@ -257,7 +275,7 @@ function artwork_preview_lightbox( $content, $parsed, $block ) {
 	$html->set_attribute( 'href', $full );
 	$html->set_attribute( 'aria-label', $caption );
 	if ( $html->next_tag( 'IMG' ) ) {
-		$html->set_attribute( 'alt', $title );
+		$html->set_attribute( 'alt', artwork_image_alt( $featured, $title ) );
 		$html->set_attribute( 'data-gallery-lightbox-src', $full );
 	}
 	$content = str_replace( '</figure>', '<figcaption hidden>' . esc_html( $caption ) . '</figcaption></figure>', $html->get_updated_html() );
@@ -271,7 +289,8 @@ function artwork_preview_lightbox( $content, $parsed, $block ) {
 		/* translators: %d: Detail image number within this artwork. */
 		$detail    = $caption . ' — ' . sprintf( __( 'Detalle %d', 'bonniestar-art-plugin' ), $index + 1 );
 		$thumbnail = wp_get_attachment_image_url( $image_id, 'medium' );
-		$output   .= '<figure><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-gallery-lightbox-src="' . esc_url( $source ) . '" data-gallery-lightbox-thumbnail="' . esc_url( $thumbnail ? $thumbnail : $source ) . '" alt="' . esc_attr( $detail ) . '"><figcaption>' . esc_html( $detail ) . '</figcaption></figure>';
+		$alt       = artwork_image_alt( $image_id, $detail );
+		$output   .= '<figure><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-gallery-lightbox-src="' . esc_url( $source ) . '" data-gallery-lightbox-thumbnail="' . esc_url( $thumbnail ? $thumbnail : $source ) . '" alt="' . esc_attr( $alt ) . '"><figcaption>' . esc_html( $detail ) . '</figcaption></figure>';
 	}
 	return $output . '</div></div>';
 }

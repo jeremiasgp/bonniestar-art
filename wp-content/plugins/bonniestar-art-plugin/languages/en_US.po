@@ -1,0 +1,227 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: en_US\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Obras"
+msgstr "Artworks"
+
+msgid "%1$s de %2$s"
+msgstr "%1$s of %2$s"
+
+msgid "Abrir imagen original"
+msgstr "Open original image"
+
+msgid "Acrílico"
+msgstr "Acrylic"
+
+msgid "Activá JavaScript para ordenar las obras."
+msgstr "Enable JavaScript to order artworks."
+
+msgid "Ampliar imagen"
+msgstr "Enlarge image"
+
+msgid "Arrastrá las obras publicadas desde el control de la izquierda y guardá el orden. También podés usar las flechas del teclado sobre ese control, o los botones Subir y Bajar. El orden se comparte entre idiomas."
+msgstr "Drag published artworks using the handle on the left, then save the order. You can also use the arrow keys on the handle or the Move up and Move down buttons. The order is shared across languages."
+
+msgid "Añadir nueva obra"
+msgstr "Add new artwork"
+
+msgid "Añadir obra"
+msgstr "Add artwork"
+
+msgid "Bajar"
+msgstr "Move down"
+
+msgid "Bajar %s"
+msgstr "Move %s down"
+
+msgid "Buscar obras"
+msgstr "Search artworks"
+
+msgid "Cargando imagen…"
+msgstr "Loading image…"
+
+msgid "Cerrar"
+msgstr "Close"
+
+msgid "Datos de la obra"
+msgstr "Artwork details"
+
+msgid "Detalle %d"
+msgstr "Detail %d"
+
+msgid "Editar obra"
+msgstr "Edit artwork"
+
+msgid "El orden enviado no es válido."
+msgstr "The submitted order is invalid."
+
+msgid "Establecer imagen destacada"
+msgstr "Set featured image"
+
+msgid "Galería de imágenes"
+msgstr "Image gallery"
+
+msgid "Galería de la obra"
+msgstr "Artwork gallery"
+
+msgid "Guardando orden…"
+msgstr "Saving order…"
+
+msgid "Guardar orden"
+msgstr "Save order"
+
+msgid "Imagen anterior"
+msgstr "Previous image"
+
+msgid "Imagen destacada de la obra"
+msgstr "Artwork featured image"
+
+msgid "Imagen siguiente"
+msgstr "Next image"
+
+msgid "Incluir las unidades. Por ejemplo: 80 × 60 cm."
+msgstr "Include units. For example: 80 × 60 cm."
+
+msgid "La lista cambió desde que la abriste. Recargá la página para ordenar la versión actual."
+msgstr "The list has changed since you opened it. Reload the page to order the current version."
+
+msgid "La lista debe incluir todas las obras publicadas una sola vez."
+msgstr "The list must include every published artwork exactly once."
+
+msgid "Medidas"
+msgstr "Dimensions"
+
+msgid "Miniaturas de la obra"
+msgstr "Artwork thumbnails"
+
+msgid "Mixta"
+msgstr "Mixed media"
+
+msgid "Mover %s"
+msgstr "Move %s"
+
+msgid "No hay obras en la papelera."
+msgstr "No artworks in the Trash."
+
+msgid "No se encontraron obras."
+msgstr "No artworks found."
+
+msgid "No se pudieron cargar las imágenes. Volvé a abrir la biblioteca para intentarlo de nuevo."
+msgstr "Could not load the images. Reopen the media library to try again."
+
+msgid "No se pudo cargar la imagen."
+msgstr "Could not load the image."
+
+msgid "No se pudo guardar el orden. Recargá la página para revisar el estado actual."
+msgstr "Could not save the order. Reload the page to review its current state."
+
+msgid "No se pudo guardar. El orden sigue pendiente; volvé a intentar."
+msgstr "Could not save. Your order is still pending; please try again."
+
+msgid "No tenés permiso para guardar este orden. Recargá la página e intentá nuevamente."
+msgstr "You do not have permission to save this order. Reload the page and try again."
+
+msgid "No tenés permiso para ordenar todas las traducciones de estas obras."
+msgstr "You do not have permission to order all translations of these artworks."
+
+msgid "Nueva obra"
+msgstr "New artwork"
+
+msgid "Obra"
+msgstr "Artwork"
+
+msgid "Obra actualizada."
+msgstr "Artwork updated."
+
+msgid "Obra publicada."
+msgstr "Artwork published."
+
+msgid "Orden guardado. La grilla ya usa este orden."
+msgstr "Order saved. The gallery now uses this order."
+
+msgid "Orden pendiente de guardar."
+msgstr "Order not yet saved."
+
+msgid "Ordenar obras"
+msgstr "Order artworks"
+
+msgid "Quitar"
+msgstr "Remove"
+
+msgid "Se requiere autenticación para acceder a la API."
+msgstr "Authentication is required to access the API."
+
+msgid "Seleccionar imágenes"
+msgstr "Select images"
+
+msgid "Seleccionar técnica"
+msgstr "Select medium"
+
+msgid "Seleccioná imágenes de la biblioteca y ordenalas con los botones. Los cambios se guardan al guardar la obra."
+msgstr "Select images from the media library and order them using the buttons. Changes are saved when you save the artwork."
+
+msgid "Selección actualizada. Guardá la obra para conservar los cambios."
+msgstr "Selection updated. Save the artwork to keep your changes."
+
+msgid "Subir"
+msgstr "Move up"
+
+msgid "Subir %s"
+msgstr "Move %s up"
+
+msgid "Todas las obras"
+msgstr "All artworks"
+
+msgid "Todavía no hay obras publicadas."
+msgstr "There are no published artworks yet."
+
+msgid "Técnica"
+msgstr "Medium"
+
+msgid "Usar estas imágenes"
+msgstr "Use these images"
+
+msgid "Ver obra"
+msgstr "View artwork"
+
+msgid "Ver obras"
+msgstr "View artworks"
+
+msgid "Visor de imágenes"
+msgstr "Image viewer"
+
+msgid "Óleo"
+msgstr "Oil"
+
+msgid "Página %d"
+msgstr "Page %d"
+
+msgid "Elegí una imagen de la biblioteca."
+msgstr "Choose an image from the media library."
+
+msgid "Elegí una página del idioma correspondiente."
+msgstr "Choose a page in the corresponding language."
+
+msgid "SEO del sitio"
+msgstr "Site SEO"
+
+msgid "Editá los metadatos de la portada y elegí una imagen aprobada para compartir. About se enlaza únicamente al publicar la página del idioma correspondiente."
+msgstr "Edit the homepage metadata and choose an approved sharing image. About is linked only after the page in the corresponding language is published."
+
+msgid "Título de la portada"
+msgstr "Homepage title"
+
+msgid "Descripción de la portada"
+msgstr "Homepage description"
+
+msgid "Imagen para compartir"
+msgstr "Sharing image"
+
+msgid "Elegir imagen"
+msgstr "Choose image"
+
+msgid "Página About"
+msgstr "About page"
+
+msgid "Sin página"
+msgstr "No page"

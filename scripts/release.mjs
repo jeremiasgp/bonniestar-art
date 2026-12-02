@@ -104,6 +104,7 @@ try {
     const destination = directory(command === 'prepare' ? 'hostinger' : 'code');
     const before = inventory(ctx);
     if (before.home !== ctx.values.WP_URL || before.siteurl !== ctx.values.WP_URL) throw new Error('Local URLs do not match .env; review before export.');
+    if (command === 'prepare' && String(before.blog_public) !== '0') throw new Error('Keep testing non-indexable before preparing a review release.');
     const paths = codePaths(before);
     archive(ctx, resolve(destination, 'site-files.tar.gz'), paths, ['*/tests', '*/tools', '*/README.md', '*/debug.log', '*/.DS_Store']);
     const media = command === 'prepare' ? mediaArchives(ctx, destination) : [];
@@ -118,7 +119,7 @@ try {
       if (JSON.stringify(inventory(ctx)) !== JSON.stringify(before)) throw new Error('Local inventory changed during export; prepare a new snapshot.');
     }
     const files = command === 'prepare' ? ['site-files.tar.gz', ...media, 'database-production.sql', 'database-production.sql.gz'] : ['site-files.tar.gz'];
-    const manifest = { createdAt: new Date().toISOString(), target: targetUrl.origin, kind: command, ...before,
+    const manifest = { createdAt: new Date().toISOString(), target: targetUrl.origin, kind: command, status: 'review-candidate', ...before,
       sha256: Object.fromEntries(files.map(file => [file, createHash('sha256').update(readFileSync(resolve(destination, file))).digest('hex')])) };
     writeFileSync(resolve(destination, 'manifest.json'), JSON.stringify(manifest, null, 2), { mode: 0o600, flag: 'wx' });
     writeFileSync(resolve(destination, 'READ-ME.txt'), 'PRIVATE RELEASE: database contains user accounts and password hashes.\nUpload site-files.tar.gz and ALL media-*.tar.gz to File Manager; extract EACH in the site root. Remove archives after extraction.\nImport database-production.sql.gz through phpMyAdmin, never upload SQL to public_html.\nSee docs/PUBLICACION.md in the repository. No production changes have been made.\n', { flag: 'wx', mode: 0o600 });

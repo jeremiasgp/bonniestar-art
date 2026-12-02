@@ -87,6 +87,24 @@ dialog.wp-gallery-lightbox {
 	touch-action: pan-y pinch-zoom;
 }
 
+.wp-gallery-lightbox__stage[aria-busy="true"]::after {
+	content: "";
+	box-sizing: border-box;
+	position: absolute;
+	inset: 50% auto auto 50%;
+	inline-size: 2rem;
+	block-size: 2rem;
+	margin: -1rem;
+	border: 3px solid color-mix(in srgb, var(--gallery-lightbox-accent, LinkText) 20%, transparent);
+	border-top-color: var(--gallery-lightbox-accent, LinkText);
+	border-radius: 50%;
+	animation: gallery-lightbox-spin 800ms linear infinite;
+}
+
+@keyframes gallery-lightbox-spin {
+	to { transform: rotate(360deg); }
+}
+
 .wp-gallery-lightbox__body {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -210,6 +228,8 @@ dialog.wp-gallery-lightbox {
 .wp-gallery-lightbox__original { color: var(--gallery-lightbox-accent, LinkText); }
 
 @media (prefers-reduced-motion: reduce) {
+	.wp-gallery-lightbox__stage[aria-busy="true"]::after { animation: none; }
+
 	.wp-gallery-lightbox,
 	.wp-gallery-lightbox * { animation: none !important; transition: none !important; }
 }

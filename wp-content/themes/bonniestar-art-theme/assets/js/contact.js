@@ -28,10 +28,11 @@
 	}
 	if (!('showPopover' in panel)) {
 		// A mail link still works on browsers without the Popover API.
+		panel.hidden = true;
 		trigger.addEventListener('click', () => { window.location.href = address.href; });
 		return;
 	}
-	panel.addEventListener('toggle', () => { resetFeedback(); status.textContent = ''; position(); });
+	panel.addEventListener('toggle', () => { resetFeedback(); status.textContent = ''; status.classList.remove('screen-reader-text'); position(); });
 	window.addEventListener('resize', position, {passive: true});
 	window.addEventListener('scroll', position, {passive: true});
 	if (!navigator.clipboard?.writeText || !messages) return;
@@ -39,13 +40,15 @@
 	copy.addEventListener('click', async () => {
 		try {
 			await navigator.clipboard.writeText(address.textContent.trim());
-			status.textContent = '';
+			status.classList.add('screen-reader-text');
+			status.textContent = messages.copied;
 			clearTimeout(feedbackTimer);
 			copy.classList.add('is-copied');
 			copy.setAttribute('aria-label', messages.copied);
 			feedbackTimer = setTimeout(resetFeedback, 300);
 		} catch {
 			resetFeedback();
+			status.classList.remove('screen-reader-text');
 			status.textContent = messages.failed;
 			const selection = window.getSelection();
 			const range = document.createRange();

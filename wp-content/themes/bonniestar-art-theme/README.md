@@ -10,6 +10,9 @@ la portada muestra únicamente el catálogo de obras.
 
 - `theme.json` es la fuente de colores, tipografía local, espaciados y tokens.
   El espacio entre obras está en `settings.custom.portfolio.gap`.
+  La función de imágenes responsive usa esos mismos tokens para `sizes`.
+  La primera imagen de portada usa carga eager/prioridad alta; las demás
+  conservan el comportamiento nativo diferido.
 - `style.css` conserva la capa `starter-base` para los fundamentos y componentes
   con clases propias fuera de la capa, para sobreescribir los defaults de core.
   Las propiedades son lógicas; los colores se referencian mediante tokens.
@@ -88,10 +91,14 @@ La portada usa `is-artwork-lightbox` en Imagen destacada: el plugin agrupa las
 imágenes de esa Obra y descarga cada imagen grande cuando se abre. El modelo de
 contenido, las traducciones y los metadatos siguen perteneciendo al plugin.
 
-Las secciones About y Contacto y sus enlaces fueron retirados de la portada.
+About y Contacto no son secciones de la portada. About usa páginas nativas por
+idioma; el menú principal enlaza la página seleccionada únicamente cuando está publicada.
+El enlace aparece en la navegación de escritorio y en el menú desplegable móvil,
+por encima del grupo de banderas. About se edita desde Páginas en WordPress.
+`patterns/site-footer.php` muestra únicamente la descripción corta.
+Los borradores se completan desde Páginas; no hay biografía ficticia ni vacíos públicos.
 El logo es texto en la tipografía local elegida.
-El footer muestra `bonniestar.art - liebybonnie@gmail.com` en un párrafo nativo
-editable desde Apariencia → Editor → Patrones → Partes de plantilla → Footer.
+El footer no repite dominio ni correo; el contacto permanece en el header.
 El texto «Pintura al óleo…» usa el bloque nativo Descripción corta del sitio:
 se edita en **Ajustes → Generales → Descripción corta**, y el footer refleja el
 cambio sin tocar código. También puede editarse mediante ese bloque en el Editor.

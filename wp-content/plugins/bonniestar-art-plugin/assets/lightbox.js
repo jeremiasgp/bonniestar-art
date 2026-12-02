@@ -221,7 +221,7 @@
 		picture.removeAttribute('src');
 		picture.alt = item.image.alt;
 		stage.setAttribute('aria-busy', 'true');
-		status.classList.remove('wp-gallery-lightbox__status--loaded');
+		status.classList.add('wp-gallery-lightbox__status--loaded');
 		status.textContent = labels.loading;
 		const full = new Image();
 		try {
@@ -240,7 +240,7 @@
 		} finally {
 			if (token === request) stage.setAttribute('aria-busy', 'false');
 		}
-		// Keep loading/errors visible, but announce successful changes without a visual overlay.
+		// Loading and successful changes are announced; only errors need visible text.
 		if (picture.hidden) status.classList.remove('wp-gallery-lightbox__status--loaded');
 	}
 

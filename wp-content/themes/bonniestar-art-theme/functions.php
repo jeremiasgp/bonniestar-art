@@ -10,6 +10,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Register local UI translations without translating editorial content.
+ *
+ * @return void
+ */
+function bonniestar_art_theme_load_translations() {
+	load_theme_textdomain( 'bonniestar-art-theme', get_theme_file_path( 'languages' ) );
+}
+add_action( 'after_setup_theme', 'bonniestar_art_theme_load_translations' );
+
+/**
  * Share the stylesheet between the frontend and block editor.
  *
  * @return void
@@ -74,3 +84,33 @@ function bonniestar_art_theme_favicon() {
 add_action( 'wp_head', 'bonniestar_art_theme_favicon' );
 add_action( 'admin_head', 'bonniestar_art_theme_favicon' );
 add_action( 'login_head', 'bonniestar_art_theme_favicon' );
+
+/**
+ * Match responsive gallery candidates to the existing CSS columns and tokens.
+ *
+ * @param string $content Featured image HTML.
+ * @param array  $parsed  Block attributes.
+ * @return string
+ */
+function bonniestar_art_theme_gallery_images( $content, $parsed ) {
+	if ( ! in_array( 'bonniestar-art-gallery-image', explode( ' ', $parsed['attrs']['className'] ?? '' ), true ) ) {
+		return $content;
+	}
+	$html = new WP_HTML_Tag_Processor( $content );
+	if ( ! $html->next_tag( 'IMG' ) ) {
+		return $content;
+	}
+	$gutter = wp_get_global_settings( array( 'custom', 'layout', 'gutter' ) );
+	$gap    = wp_get_global_settings( array( 'custom', 'portfolio', 'gap' ) );
+	$wide   = wp_get_global_settings( array( 'layout', 'wideSize' ) );
+	$sizes  = sprintf( '(min-width: 60rem) calc((min(calc(100vw - 2 * %1$s), %2$s) - 2 * %3$s) / 3), (min-width: 25rem) calc((100vw - 2 * %1$s - %3$s) / 2), calc(100vw - 2 * %1$s)', $gutter, $wide, $gap );
+	$html->set_attribute( 'sizes', $sizes );
+	static $first = true;
+	if ( $first ) {
+		$html->set_attribute( 'loading', 'eager' );
+		$html->set_attribute( 'fetchpriority', 'high' );
+		$first = false;
+	}
+	return $html->get_updated_html();
+}
+add_filter( 'render_block_core/post-featured-image', 'bonniestar_art_theme_gallery_images', 15, 2 );

@@ -126,7 +126,13 @@ try {
 	assert.equal(await evaluate('document.querySelector("dialog").contains(document.activeElement)'), true);
 	await key('Escape');
 	await click('#race button');
-	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__status")).position'), 'static');
+	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__stage").getAttribute("aria-busy")'), 'true');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__status")).position'), 'absolute');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__stage"), "::after").animationName'), 'gallery-lightbox-spin');
+	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__status").textContent'), labels.loading);
+	await call('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__stage"), "::after").animationName'), 'none');
+	await call('Emulation.setEmulatedMedia', {features:[]});
 	await click('.wp-gallery-lightbox__controls button:nth-child(2)'); await loaded();
 	await new Promise(done => setTimeout(done, 950));
 	assert.ok(await evaluate('document.querySelector(".wp-gallery-lightbox__image").src.endsWith("/large-fast.svg")'), 'Late loads must not replace the current image');

@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<!-- wp:post-template {"className":"bonniestar-art-masonry"} -->
 			<!-- wp:group {"tagName":"article","className":"bonniestar-art-card","layout":{"type":"default"}} -->
 			<article class="wp-block-group bonniestar-art-card">
-				<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"large","className":"is-artwork-lightbox"} /-->
+				<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"large","className":"is-artwork-lightbox bonniestar-art-gallery-image"} /-->
 			</article>
 			<!-- /wp:group -->
 		<!-- /wp:post-template -->

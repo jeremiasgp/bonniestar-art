@@ -1,7 +1,7 @@
 /*
 Theme Name: Bonniestar Art Theme
 Description: A warm, accessible artist portfolio using native WordPress blocks and CSS.
-Version: 1.6.1
+Version: 1.7.0
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
@@ -367,9 +367,6 @@ Tags: full-site-editing
 	padding-block: var(--wp--preset--spacing--40);
 }
 
-.bonniestar-art-footer-contact { margin: 0; }
-.bonniestar-art-footer-contact a { color: inherit; }
-
 /* 25rem (400px): two useful image widths after gutters and the column gap. */
 @media (min-width: 25rem) {
 	.bonniestar-art-portfolio-query .bonniestar-art-masonry {
@@ -401,7 +398,15 @@ Tags: full-site-editing
 
 	.bonniestar-art-header .bonniestar-art-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content > .wp-block-navigation__container {
 		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-end;
 		gap: 0;
+	}
+
+	.bonniestar-art-header .bonniestar-art-navigation .is-menu-open .bonniestar-art-about-menu-link {
+		flex-basis: 100%;
+		justify-content: flex-end;
+		margin-block-end: var(--wp--preset--spacing--40);
 	}
 
 	.bonniestar-art-header .bonniestar-art-navigation .is-menu-open .bonniestar-art-language-switcher-mobile a {
@@ -443,7 +448,7 @@ Tags: full-site-editing
 
 /* Desktop: full navigation and three masonry columns. */
 @media (min-width: 60rem) {
-	.bonniestar-art-header .bonniestar-art-navigation { display: none; }
+	.bonniestar-art-header .bonniestar-art-navigation:not(.has-about-link) { display: none; }
 
 	.bonniestar-art-portfolio-query .bonniestar-art-masonry {
 		column-count: 3;
