@@ -50,6 +50,28 @@ function bonniestar_art_theme_language_switcher_settings( $settings ) {
 add_filter( 'pll_language_switcher_settings', 'bonniestar_art_theme_language_switcher_settings' );
 
 /**
+ * Label US English without changing Polylang's language code, URLs or metadata.
+ *
+ * @param string $content Rendered native switcher markup.
+ * @param array  $block Parsed block attributes.
+ * @return string
+ */
+function bonniestar_art_theme_language_codes( $content, $block ) {
+	if ( ! str_contains( $block['attrs']['className'] ?? '', 'bonniestar-art-language-switcher' ) ) {
+		return $content;
+	}
+	$html = new WP_HTML_Tag_Processor( $content );
+	while ( $html->next_token() ) {
+		if ( '#text' === $html->get_token_type() && 'EN' === trim( $html->get_modifiable_text() ) ) {
+			$html->set_modifiable_text( 'US' );
+		}
+	}
+	return $html->get_updated_html();
+}
+add_filter( 'render_block_polylang/language-switcher', 'bonniestar_art_theme_language_codes', 10, 2 );
+add_filter( 'render_block_polylang/navigation-language-switcher', 'bonniestar_art_theme_language_codes', 10, 2 );
+
+/**
  * Enhance the native email popover with clipboard support and viewport positioning.
  *
  * @return void

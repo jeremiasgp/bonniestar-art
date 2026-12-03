@@ -227,6 +227,27 @@ dialog.wp-gallery-lightbox {
 .wp-gallery-lightbox__caption { margin: 0; overflow-wrap: anywhere; }
 .wp-gallery-lightbox__original { color: var(--gallery-lightbox-accent, LinkText); }
 
+/* Editorial galleries need only the image and its contextual caption. */
+.wp-gallery-lightbox--simple .wp-gallery-lightbox__body {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	grid-template-areas: "image";
+}
+.wp-gallery-lightbox--simple .wp-gallery-lightbox__thumbnails { display: none; }
+.wp-gallery-lightbox--simple .wp-gallery-lightbox__stage {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	gap: 0.75rem;
+	inline-size: min(100%, 60rem);
+	margin-inline: auto;
+}
+.wp-gallery-lightbox--simple .wp-gallery-lightbox__image { justify-self: center; align-self: center; }
+.wp-gallery-lightbox--simple .wp-gallery-lightbox__description {
+	grid-area: auto;
+	max-block-size: 18dvh;
+	text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.wp-gallery-lightbox__stage[aria-busy="true"]::after { animation: none; }
 

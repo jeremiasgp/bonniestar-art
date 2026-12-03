@@ -22,5 +22,5 @@ msgstr "Could not copy. Select the email address to copy it manually."
 msgid "Próximamente, nuevas obras."
 msgstr "New artworks coming soon."
 
-msgid "Sobre la artista"
-msgstr "About the artist"
+msgid "Sobre mí"
+msgstr "About"

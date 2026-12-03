@@ -115,8 +115,15 @@ try {
 	// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Set up shortcode rendering context in this CLI test only.
 	$GLOBALS['post'] = get_post( $fixture_ids['es'] );
 	$details         = \Bonniestar_Art_Plugin\artwork_details_shortcode();
-	$gallery         = \Bonniestar_Art_Plugin\artwork_gallery_shortcode();
-	$assert( str_contains( $details, '80 × 60 cm' ), 'Public artwork facts must render.' );
+	$assert( '≈ 19.69 × 13.78 in' === \Bonniestar_Art_Plugin\format_artwork_dimensions( '50 × 35 cm', 'en' ), 'US dimensions must convert both axes using 2.54 cm per inch.' );
+	$assert( '≈ 10 × 20 in' === \Bonniestar_Art_Plugin\format_artwork_dimensions( '25,4 x 50.8 cm', 'en' ), 'Decimal commas and points must parse without switching the axes.' );
+	$assert( '50 × 35 cm' === \Bonniestar_Art_Plugin\format_artwork_dimensions( '50 × 35 cm', 'fr' ), 'French dimensions must remain in centimetres.' );
+	$assert( '50 × 35 cm' === \Bonniestar_Art_Plugin\format_artwork_dimensions( '50 × 35 cm', 'es' ), 'Spanish dimensions must remain in centimetres.' );
+	foreach ( array( '', '20 × 30 in', '80 × 60 cm (marco incluido)', 'Ø 30 cm', '0 × 60 cm' ) as $unconverted ) {
+		$assert( 0 === strcmp( $unconverted, \Bonniestar_Art_Plugin\format_artwork_dimensions( $unconverted, 'en' ) ), 'Unknown, annotated or invalid dimensions must remain intact.' );
+	}
+	$gallery = \Bonniestar_Art_Plugin\artwork_gallery_shortcode();
+	$assert( str_contains( $details, \Bonniestar_Art_Plugin\format_artwork_dimensions( '80 × 60 cm' ) ), 'Public artwork facts must render in the active language.' );
 	$assert( str_contains( $gallery, 'data-gallery-lightbox' ) && str_contains( $gallery, 'data-gallery-lightbox-src' ), 'The public gallery must integrate with the full-size lightbox.' );
 	set_post_thumbnail( $fixture_ids['es'], $image_id );
 	$preview_attrs          = array( 'attrs' => array( 'className' => 'is-artwork-lightbox' ) );
@@ -126,7 +133,7 @@ try {
 	);
 	$preview_html           = '<figure><a href="' . esc_url( get_permalink( $fixture_ids['es'] ) ) . '"><img alt=""></a></figure>';
 	$artwork_preview_result = \Bonniestar_Art_Plugin\artwork_preview_lightbox( $preview_html, $preview_attrs, $preview_block );
-	$assert( str_contains( $artwork_preview_result, 'data-gallery-lightbox' ) && str_contains( $artwork_preview_result, '80 × 60 cm' ), 'Artwork previews must expose a lightbox group and factual caption.' );
+	$assert( str_contains( $artwork_preview_result, 'data-gallery-lightbox' ) && str_contains( $artwork_preview_result, \Bonniestar_Art_Plugin\format_artwork_dimensions( '80 × 60 cm' ) ), 'Artwork previews must expose a lightbox group and localized factual caption.' );
 	$assert( str_contains( $artwork_preview_result, 'data-gallery-lightbox-title=' ) && str_contains( $artwork_preview_result, 'data-gallery-lightbox-description=' ) && str_contains( $artwork_preview_result, 'Body es' ), 'The viewer must receive artwork title, facts and a summary of its content.' );
 	$assert( 1 === substr_count( $artwork_preview_result, '<img' ), 'The main image must not be duplicated when selected in the detail gallery.' );
 	$assert( str_contains( $artwork_preview_result, 'href="' . esc_url( home_url( '/temporary-artwork-test.jpg' ) ) . '"' ), 'The preview must link to the full image instead of the single page.' );

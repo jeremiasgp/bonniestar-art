@@ -26,15 +26,21 @@ const html = `<!doctype html><html><head><meta name="viewport" content="width=de
 <figure class="wp-block-image" id="external"><img src="/thumb.svg" srcset="/external-small.svg 180w, /external-large.svg 1600w" alt="External"></figure>
 <figure class="wp-block-image" id="density"><img src="/thumb.svg" srcset="/density-small.svg 1x, /density-large.svg 2x" alt="Density"></figure>
 <figure class="wp-block-image" id="unsafe"><a href="javascript:void(0)"><img src="/thumb.svg" alt="Unsafe"></a></figure>
+<div id="simple" class="wp-block-gallery is-simple-lightbox">${figure('Exhibition','/large-a.svg')}</div>
+<main class="artwork-viewer no-lightbox">
+<div class="artwork-viewer__counter"></div><button data-viewer-previous hidden>Previous</button><button data-viewer-next hidden>Next</button>
+<div class="artwork-viewer__stage wp-gallery-lightbox__stage" aria-busy="false"><img class="artwork-viewer__image" src="/thumb.svg" alt="Main"><p class="artwork-viewer__status wp-gallery-lightbox__status--loaded" role="status"></p><a class="artwork-viewer__original" hidden>Original</a></div>
+<div class="artwork-viewer__thumbnails"><a href="/slow-viewer.svg" data-viewer-alt="Slow" aria-current="true"><img src="/thumb.svg" alt=""></a><a href="/large-fast.svg" data-viewer-alt="Fast"><img src="/thumb.svg" alt=""></a><a href="/missing.jpg" data-viewer-alt="Missing"><img src="/thumb.svg" alt=""></a></div>
+</main><script defer src="/artwork-viewer.js"></script>
 <div id="dynamic"></div></body></html>`;
 const requests = [];
 const server = createServer(async (req, res) => {
 	requests.push(req.url);
-	if (req.url === '/lightbox.js' || req.url === '/lightbox.css') {
+	if (['/lightbox.js', '/lightbox.css', '/artwork-viewer.js'].includes(req.url)) {
 		res.setHeader('Content-Type', req.url.endsWith('.js') ? 'text/javascript' : 'text/css');
 		res.end(await asset(req.url.slice(1)));
 	} else if (req.url.endsWith('.svg')) {
-		if (req.url === '/slow.svg') await new Promise(done => setTimeout(done, 800));
+		if (req.url.startsWith('/slow')) await new Promise(done => setTimeout(done, 800));
 		const small = req.url.includes('thumb') || req.url.includes('small');
 		res.setHeader('Content-Type', 'image/svg+xml');
 		res.end(`<svg xmlns="http://www.w3.org/2000/svg" width="${small ? 180 : 1600}" height="${small ? 120 : 1000}"><rect width="100%" height="100%" fill="tan"/></svg>`);
@@ -110,7 +116,7 @@ try {
 	await key('ArrowRight'); await loaded();
 	assert.ok(await evaluate('document.querySelector(".wp-gallery-lightbox__image").src.endsWith("/large-b.svg")'));
 	await key('ArrowRight'); await loaded();
-	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__status").textContent'), labels.error);
+	assert.equal(await evaluate('document.querySelector("dialog .wp-gallery-lightbox__status").textContent'), labels.error);
 	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__original").hidden'), false);
 	await key('Home'); await loaded();
 	await key('ArrowLeft'); await loaded();
@@ -126,12 +132,12 @@ try {
 	assert.equal(await evaluate('document.querySelector("dialog").contains(document.activeElement)'), true);
 	await key('Escape');
 	await click('#race button');
-	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__stage").getAttribute("aria-busy")'), 'true');
-	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__status")).position'), 'absolute');
-	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__stage"), "::after").animationName'), 'gallery-lightbox-spin');
-	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__status").textContent'), labels.loading);
+	assert.equal(await evaluate('document.querySelector("dialog .wp-gallery-lightbox__stage").getAttribute("aria-busy")'), 'true');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector("dialog .wp-gallery-lightbox__status")).position'), 'absolute');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector("dialog .wp-gallery-lightbox__stage"), "::after").animationName'), 'gallery-lightbox-spin');
+	assert.equal(await evaluate('document.querySelector("dialog .wp-gallery-lightbox__status").textContent'), labels.loading);
 	await call('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__stage"), "::after").animationName'), 'none');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector("dialog .wp-gallery-lightbox__stage"), "::after").animationName'), 'none');
 	await call('Emulation.setEmulatedMedia', {features:[]});
 	await click('.wp-gallery-lightbox__controls button:nth-child(2)'); await loaded();
 	await new Promise(done => setTimeout(done, 950));
@@ -150,7 +156,7 @@ try {
 	await key('Escape');
 	await click('#first button'); await loaded();
 	await call('Emulation.setTouchEmulationEnabled', {enabled:true});
-	const point = await evaluate('(() => { const r=document.querySelector(".wp-gallery-lightbox__stage").getBoundingClientRect(); return {x:r.x+r.width/2, y:r.y+r.height/2}; })()');
+	const point = await evaluate('(() => { const r=document.querySelector("dialog .wp-gallery-lightbox__stage").getBoundingClientRect(); return {x:r.x+r.width/2, y:r.y+r.height/2}; })()');
 	await call('Input.dispatchTouchEvent', {type:'touchStart', touchPoints:[point]});
 	await call('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[{x:point.x-100,y:point.y}]});
 	await call('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
@@ -159,7 +165,7 @@ try {
 	for (const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]) {
 		await call('Emulation.setDeviceMetricsOverride', {width,height,deviceScaleFactor:1,mobile:false});
 		await evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
-		const fits = await evaluate('(() => { const d=document.querySelector("dialog"), i=d.querySelector("img"), s=d.querySelector(".wp-gallery-lightbox__stage"), r=i.getBoundingClientRect(), b=s.getBoundingClientRect(); return d.scrollWidth<=d.clientWidth && d.scrollHeight<=d.clientHeight+1 && r.width<=i.naturalWidth && r.height<=i.naturalHeight && r.width<=b.width+1 && r.height<=b.height+1; })()');
+		const fits = await evaluate('(() => { const d=document.querySelector("dialog"), i=d.querySelector("img"), s=d.querySelector("dialog .wp-gallery-lightbox__stage"), r=i.getBoundingClientRect(), b=s.getBoundingClientRect(); return d.scrollWidth<=d.clientWidth && d.scrollHeight<=d.clientHeight+1 && r.width<=i.naturalWidth && r.height<=i.naturalHeight && r.width<=b.width+1 && r.height<=b.height+1; })()');
 		assert.equal(fits, true, `Image must fit without cropping or upscaling at ${width}x${height}`);
 	}
 	await key('Escape');
@@ -168,14 +174,42 @@ try {
 	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__title").textContent'), 'Artwork title');
 	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__description").textContent'), 'Dimensions and a short <em>plain-text</em> description.');
 	assert.equal(await evaluate('!!document.querySelector(".wp-gallery-lightbox__description em")'), false, 'Descriptions must remain plain text');
-	assert.equal(await evaluate('(() => {const title=document.querySelector(".wp-gallery-lightbox__title").getBoundingClientRect(), image=document.querySelector(".wp-gallery-lightbox__stage").getBoundingClientRect(), thumbs=document.querySelector(".wp-gallery-lightbox__thumbnails").getBoundingClientRect();return title.right<=image.left && image.right<=thumbs.left;})()'), true, 'Desktop information, image and thumbnails must form three columns');
+	assert.equal(await evaluate('(() => {const title=document.querySelector(".wp-gallery-lightbox__title").getBoundingClientRect(), image=document.querySelector("dialog .wp-gallery-lightbox__stage").getBoundingClientRect(), thumbs=document.querySelector(".wp-gallery-lightbox__thumbnails").getBoundingClientRect();return title.right<=image.left && image.right<=thumbs.left;})()'), true, 'Desktop information, image and thumbnails must form three columns');
 	await call('Emulation.setDeviceMetricsOverride', {width:390,height:844,deviceScaleFactor:1,mobile:false});
 	await evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
-	assert.equal(await evaluate('(() => {const rect=c=>document.querySelector(".wp-gallery-lightbox__"+c).getBoundingClientRect(), title=rect("title"), image=rect("stage"), thumbs=rect("thumbnails"), desc=rect("description");return title.bottom<=image.top && image.bottom<=thumbs.top && thumbs.bottom<=desc.top;})()'), true, 'Mobile order must be title, image, thumbnails, description');
+	assert.equal(await evaluate('(() => {const rect=c=>document.querySelector("dialog .wp-gallery-lightbox__"+c).getBoundingClientRect(), title=rect("title"), image=rect("stage"), thumbs=rect("thumbnails"), desc=rect("description");return title.bottom<=image.top && image.bottom<=thumbs.top && thumbs.bottom<=desc.top;})()'), true, 'Mobile order must be title, image, thumbnails, description');
 	await click('.wp-gallery-lightbox__thumbnail:nth-child(2)'); await loaded();
 	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__title").textContent'), 'Artwork title', 'Artwork information must stay stable when changing details');
 	await key('Escape');
-	console.log('PASS: full-size lazy loading, isolated groups, singles, keyboard/Escape/focus, touch, errors, request races, dynamic content, link exclusions and responsive image bounds.');
+	await click('#simple button'); await loaded();
+	assert.equal(await evaluate('document.querySelector("dialog").classList.contains("wp-gallery-lightbox--simple")'), true);
+	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__thumbnails")).display'), 'none');
+	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__caption").textContent'), 'Exhibition caption');
+	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__caption").parentElement === document.querySelector("dialog .wp-gallery-lightbox__stage")'), true, 'Editorial caption shares the image wrapper');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__caption")).textAlign'), 'center');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector(".wp-gallery-lightbox__title")).position'), 'absolute', 'Editorial modal heading is screen-reader only');
+	assert.ok(await evaluate('(()=>{const rect=s=>document.querySelector(s).getBoundingClientRect(), image=rect("dialog .wp-gallery-lightbox__image"), caption=rect("dialog .wp-gallery-lightbox__caption"), dialog=rect("dialog");return image.bottom<=caption.top+1 && caption.bottom<=dialog.bottom && image.right<=dialog.right;})()'), 'Editorial image and centered caption fit in the modal');
+	await key('Escape');
+	await click('#single button'); await loaded();
+	assert.equal(await evaluate('document.querySelector(".wp-gallery-lightbox__caption").parentElement.className'), 'wp-gallery-lightbox__body', 'Normal galleries restore their caption layout');
+	await key('Escape');
+	assert.equal(await evaluate('document.querySelectorAll(".artwork-viewer [aria-haspopup]").length'), 0, 'Native single must not acquire modal triggers');
+	await click('.artwork-viewer__thumbnails a:first-child');
+	assert.equal(await evaluate('document.querySelector(".artwork-viewer__stage").getAttribute("aria-busy")'), 'true');
+	assert.equal(await evaluate('getComputedStyle(document.querySelector(".artwork-viewer__stage"), "::after").animationName'), 'gallery-lightbox-spin');
+	await click('.artwork-viewer__thumbnails a:nth-child(2)');
+	await until('document.querySelector(".artwork-viewer__stage").getAttribute("aria-busy") === "false"');
+	await new Promise(done=>setTimeout(done,900));
+	assert.ok(await evaluate('document.querySelector(".artwork-viewer__image").src.endsWith("/large-fast.svg")'), 'A slow previous request cannot replace the selected detail');
+	assert.equal(await evaluate('document.querySelectorAll(".artwork-viewer__thumbnails [aria-current]").length'), 1);
+	await click('[data-viewer-next]');
+	await until('document.querySelector(".artwork-viewer__stage").getAttribute("aria-busy") === "false"');
+	assert.equal(await evaluate('document.querySelector(".artwork-viewer__status").textContent'), labels.error);
+	assert.equal(await evaluate('document.querySelector(".artwork-viewer__original").hidden'), false);
+	await click('[data-viewer-previous]');
+	await until('document.querySelector(".artwork-viewer__stage").getAttribute("aria-busy") === "false"');
+	assert.equal(await evaluate('document.querySelector(".artwork-viewer__image").hidden'), false, 'Viewer recovers after a failed image');
+	console.log('PASS: lightbox, simple editorial galleries, native artwork viewer, request races, spinner, errors, keyboard, focus and responsive bounds.');
 } finally {
 	if (ws?.readyState === WebSocket.OPEN) { await call('Browser.close').catch(() => {}); ws.close(); }
 	browser.kill();

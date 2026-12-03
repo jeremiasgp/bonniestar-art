@@ -1,0 +1,230 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Obras"
+msgstr "Œuvres"
+
+msgid "%1$s de %2$s"
+msgstr "%1$s sur %2$s"
+
+msgid "Abrir imagen original"
+msgstr "Ouvrir l’image originale"
+
+msgid "Acrílico"
+msgstr "Acrylique"
+
+msgid "Activá JavaScript para ordenar las obras."
+msgstr "Activez JavaScript pour ordonner les œuvres."
+
+msgid "Ampliar imagen"
+msgstr "Agrandir l’image"
+
+msgid "Arrastrá las obras publicadas desde el control de la izquierda y guardá el orden. También podés usar las flechas del teclado sobre ese control, o los botones Subir y Bajar. El orden se comparte entre idiomas."
+msgstr "Faites glisser les œuvres publiées à l’aide de la poignée à gauche, puis enregistrez l’ordre. Vous pouvez aussi utiliser les touches fléchées sur la poignée ou les boutons Monter et Descendre. L’ordre est partagé entre les langues."
+
+msgid "Añadir nueva obra"
+msgstr "Ajouter une nouvelle œuvre"
+
+msgid "Añadir obra"
+msgstr "Ajouter une œuvre"
+
+msgid "Bajar"
+msgstr "Descendre"
+
+msgid "Bajar %s"
+msgstr "Descendre %s"
+
+msgid "Buscar obras"
+msgstr "Rechercher des œuvres"
+
+msgid "Cargando imagen…"
+msgstr "Chargement de l’image…"
+
+msgid "Cerrar"
+msgstr "Fermer"
+
+msgid "Datos de la obra"
+msgstr "Détails de l’œuvre"
+
+msgid "Detalle %d"
+msgstr "Détail %d"
+
+msgid "Editar obra"
+msgstr "Modifier l’œuvre"
+
+msgid "El orden enviado no es válido."
+msgstr "L’ordre envoyé n’est pas valide."
+
+msgid "Establecer imagen destacada"
+msgstr "Définir l’image mise en avant"
+
+msgid "Galería de imágenes"
+msgstr "Galerie d’images"
+
+msgid "Galería de la obra"
+msgstr "Galerie de l’œuvre"
+
+msgid "Guardando orden…"
+msgstr "Enregistrement de l’ordre…"
+
+msgid "Guardar orden"
+msgstr "Enregistrer l’ordre"
+
+msgid "Imagen anterior"
+msgstr "Image précédente"
+
+msgid "Imagen destacada de la obra"
+msgstr "Image mise en avant de l’œuvre"
+
+msgid "Imagen siguiente"
+msgstr "Image suivante"
+
+msgid "Incluir las unidades. Por ejemplo: 80 × 60 cm."
+msgstr "Incluez les unités. Par exemple : 80 × 60 cm."
+
+msgid "La lista cambió desde que la abriste. Recargá la página para ordenar la versión actual."
+msgstr "La liste a changé depuis son ouverture. Rechargez la page pour ordonner la version actuelle."
+
+msgid "La lista debe incluir todas las obras publicadas una sola vez."
+msgstr "La liste doit inclure toutes les œuvres publiées une seule fois."
+
+msgid "Medidas"
+msgstr "Dimensions"
+
+msgid "Miniaturas de la obra"
+msgstr "Miniatures de l’œuvre"
+
+msgid "Mixta"
+msgstr "Technique mixte"
+
+msgid "Mover %s"
+msgstr "Déplacer %s"
+
+msgid "No hay obras en la papelera."
+msgstr "Aucune œuvre dans la corbeille."
+
+msgid "No se encontraron obras."
+msgstr "Aucune œuvre trouvée."
+
+msgid "No se pudieron cargar las imágenes. Volvé a abrir la biblioteca para intentarlo de nuevo."
+msgstr "Impossible de charger les images. Rouvrez la médiathèque pour réessayer."
+
+msgid "No se pudo cargar la imagen."
+msgstr "Impossible de charger l’image."
+
+msgid "No se pudo guardar el orden. Recargá la página para revisar el estado actual."
+msgstr "Impossible d’enregistrer l’ordre. Rechargez la page pour vérifier son état actuel."
+
+msgid "No se pudo guardar. El orden sigue pendiente; volvé a intentar."
+msgstr "Enregistrement impossible. L’ordre reste en attente ; veuillez réessayer."
+
+msgid "No tenés permiso para guardar este orden. Recargá la página e intentá nuevamente."
+msgstr "Vous n’avez pas l’autorisation d’enregistrer cet ordre. Rechargez la page et réessayez."
+
+msgid "No tenés permiso para ordenar todas las traducciones de estas obras."
+msgstr "Vous n’avez pas l’autorisation d’ordonner toutes les traductions de ces œuvres."
+
+msgid "Nueva obra"
+msgstr "Nouvelle œuvre"
+
+msgid "Obra"
+msgstr "Œuvre"
+
+msgid "Obra actualizada."
+msgstr "Œuvre mise à jour."
+
+msgid "Obra publicada."
+msgstr "Œuvre publiée."
+
+msgid "Orden guardado. La grilla ya usa este orden."
+msgstr "Ordre enregistré. La galerie utilise désormais cet ordre."
+
+msgid "Orden pendiente de guardar."
+msgstr "Ordre en attente d’enregistrement."
+
+msgid "Ordenar obras"
+msgstr "Ordonner les œuvres"
+
+msgid "Quitar"
+msgstr "Retirer"
+
+msgid "Se requiere autenticación para acceder a la API."
+msgstr "Une authentification est nécessaire pour accéder à l’API."
+
+msgid "Seleccionar imágenes"
+msgstr "Sélectionner des images"
+
+msgid "Seleccionar técnica"
+msgstr "Sélectionner une technique"
+
+msgid "Seleccioná imágenes de la biblioteca y ordenalas con los botones. Los cambios se guardan al guardar la obra."
+msgstr "Sélectionnez des images dans la médiathèque et ordonnez-les avec les boutons. Les modifications sont conservées lors de l’enregistrement de l’œuvre."
+
+msgid "Selección actualizada. Guardá la obra para conservar los cambios."
+msgstr "Sélection mise à jour. Enregistrez l’œuvre pour conserver les modifications."
+
+msgid "Subir"
+msgstr "Monter"
+
+msgid "Subir %s"
+msgstr "Monter %s"
+
+msgid "Todas las obras"
+msgstr "Toutes les œuvres"
+
+msgid "Todavía no hay obras publicadas."
+msgstr "Aucune œuvre n’est encore publiée."
+
+msgid "Técnica"
+msgstr "Technique"
+
+msgid "Usar estas imágenes"
+msgstr "Utiliser ces images"
+
+msgid "Ver obra"
+msgstr "Voir l’œuvre"
+
+msgid "Ver obras"
+msgstr "Voir les œuvres"
+
+msgid "Visor de imágenes"
+msgstr "Visionneuse d’images"
+
+msgid "Óleo"
+msgstr "Huile"
+
+msgid "Página %d"
+msgstr "Page %d"
+
+msgid "Elegí una imagen de la biblioteca."
+msgstr "Choisissez une image dans la médiathèque."
+
+msgid "Elegí una página del idioma correspondiente."
+msgstr "Choisissez une page dans la langue correspondante."
+
+msgid "SEO del sitio"
+msgstr "Référencement du site"
+
+msgid "Editá los metadatos de la portada y elegí una imagen aprobada para compartir. About se enlaza únicamente al publicar la página del idioma correspondiente."
+msgstr "Modifiez les métadonnées de l’accueil et choisissez une image approuvée pour le partage. Le lien À propos apparaît uniquement lorsque la page de la langue correspondante est publiée."
+
+msgid "Título de la portada"
+msgstr "Titre de l’accueil"
+
+msgid "Descripción de la portada"
+msgstr "Description de l’accueil"
+
+msgid "Imagen para compartir"
+msgstr "Image de partage"
+
+msgid "Elegir imagen"
+msgstr "Choisir une image"
+
+msgid "Página About"
+msgstr "Page À propos"
+
+msgid "Sin página"
+msgstr "Aucune page"
+
+msgid "Volver a las obras"
+msgstr "Retour aux œuvres"

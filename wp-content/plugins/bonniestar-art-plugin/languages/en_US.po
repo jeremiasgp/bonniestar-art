@@ -225,3 +225,6 @@ msgstr "About page"
 
 msgid "Sin página"
 msgstr "No page"
+
+msgid "Volver a las obras"
+msgstr "Back to artworks"

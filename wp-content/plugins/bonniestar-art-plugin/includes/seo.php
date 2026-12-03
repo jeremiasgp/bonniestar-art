@@ -156,7 +156,7 @@ function seo_metadata() {
 			$techniques  = artwork_techniques();
 			$technique   = get_post_meta( $post->ID, TECHNIQUE_META, true );
 			$facts[]     = isset( $techniques[ $technique ] ) ? artwork_label( $techniques[ $technique ] ) : '';
-			$facts[]     = get_post_meta( $post->ID, DIMENSIONS_META, true );
+			$facts[]     = format_artwork_dimensions( get_post_meta( $post->ID, DIMENSIONS_META, true ) );
 			$description = implode( ' · ', array_filter( $facts ) );
 		}
 	} elseif ( is_post_type_archive( ARTWORK_TYPE ) ) {

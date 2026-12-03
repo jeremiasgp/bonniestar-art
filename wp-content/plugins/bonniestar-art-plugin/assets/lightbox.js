@@ -67,7 +67,11 @@
 					.map(candidate => records.get(candidate)).filter(Boolean) : [item];
 				opener = trigger;
 				buildDialog();
-				galleryTitle = group?.dataset.galleryLightboxTitle || '';
+				dialog.classList.toggle('wp-gallery-lightbox--simple', Boolean(group?.classList.contains('is-simple-lightbox')));
+				const simple = dialog.classList.contains('wp-gallery-lightbox--simple');
+				heading.classList.toggle('wp-gallery-lightbox__status--loaded', simple);
+				(simple ? stage : stage.parentElement).append(caption);
+				galleryTitle = group?.dataset.galleryLightboxTitle || (dialog.classList.contains('wp-gallery-lightbox--simple') ? labels.title : '');
 				galleryDescription = group?.dataset.galleryLightboxDescription || '';
 				buildThumbnails();
 				oldOverflow = document.documentElement.style.overflow;

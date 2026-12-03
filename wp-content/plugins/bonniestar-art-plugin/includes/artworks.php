@@ -135,6 +135,35 @@ function artwork_label( $label ) {
 }
 
 /**
+ * Display canonical centimetres in US inches for the English interface.
+ *
+ * Only unambiguous rectangular centimetre dimensions are converted. Unknown
+ * units or editorial annotations remain intact. One inch is exactly 2.54 cm;
+ * the approximation sign identifies the rounded, two-decimal presentation.
+ *
+ * @param string      $dimensions Stored dimensions, never modified here.
+ * @param string|null $language Optional content language for explicit formatting.
+ * @return string
+ */
+function format_artwork_dimensions( $dimensions, $language = null ) {
+	$language = null === $language ? seo_language() : $language;
+	if ( 'en' !== $language || ! preg_match( '/^\s*(\d+(?:[.,]\d+)?)\s*[×xX]\s*(\d+(?:[.,]\d+)?)\s*cm\s*$/iu', $dimensions, $matches ) ) {
+		return $dimensions;
+	}
+	$values = array( (float) str_replace( ',', '.', $matches[1] ), (float) str_replace( ',', '.', $matches[2] ) );
+	if ( min( $values ) <= 0 ) {
+		return $dimensions;
+	}
+	$inches = array_map(
+		static function ( $value ) {
+			return rtrim( rtrim( number_format( $value / 2.54, 2, '.', '' ), '0' ), '.' );
+		},
+		$values
+	);
+	return '≈ ' . implode( ' × ', $inches ) . ' in';
+}
+
+/**
  * Render artwork facts in a native Shortcode block or another theme.
  *
  * @return string
@@ -145,7 +174,7 @@ function artwork_details_shortcode() {
 		return '';
 	}
 	$technique  = get_post_meta( $id, TECHNIQUE_META, true );
-	$dimensions = get_post_meta( $id, DIMENSIONS_META, true );
+	$dimensions = format_artwork_dimensions( get_post_meta( $id, DIMENSIONS_META, true ) );
 	$choices    = artwork_techniques();
 	$fields     = array();
 	if ( isset( $choices[ $technique ] ) ) {
@@ -205,7 +234,7 @@ function artwork_lightbox_attributes( $id ) {
 	if ( isset( $choices[ $technique ] ) ) {
 		$description[] = artwork_label( $choices[ $technique ] );
 	}
-	$dimensions = get_post_meta( $id, DIMENSIONS_META, true );
+	$dimensions = format_artwork_dimensions( get_post_meta( $id, DIMENSIONS_META, true ) );
 	if ( $dimensions ) {
 		$description[] = $dimensions;
 	}
@@ -263,7 +292,7 @@ function artwork_preview_lightbox( $content, $parsed, $block ) {
 	if ( isset( $choices[ $technique ] ) ) {
 		$facts[] = artwork_label( $choices[ $technique ] );
 	}
-	$dimensions = get_post_meta( $id, DIMENSIONS_META, true );
+	$dimensions = format_artwork_dimensions( get_post_meta( $id, DIMENSIONS_META, true ) );
 	if ( $dimensions ) {
 		$facts[] = $dimensions;
 	}

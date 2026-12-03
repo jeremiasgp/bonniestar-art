@@ -1,7 +1,7 @@
 /*
 Theme Name: Bonniestar Art Theme
 Description: A warm, accessible artist portfolio using native WordPress blocks and CSS.
-Version: 1.7.0
+Version: 1.8.0
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
@@ -111,6 +111,8 @@ Tags: full-site-editing
 }
 
 .wp-block-group.bonniestar-art-header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	gap: var(--wp--preset--spacing--30);
 	min-block-size: 5.5rem;
 }
@@ -136,6 +138,7 @@ Tags: full-site-editing
 }
 
 .bonniestar-art-header .bonniestar-art-header-actions {
+	justify-self: end;
 	flex-shrink: 0;
 	gap: var(--wp--custom--header--group-gap);
 }
@@ -154,6 +157,9 @@ Tags: full-site-editing
 }
 
 .bonniestar-art-language-switcher a {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
 	inline-size: var(--wp--custom--header--control-inline-size);
 	min-block-size: 2.75rem;
 	justify-content: center;
@@ -172,6 +178,12 @@ Tags: full-site-editing
 	display: inline-flex;
 	align-items: center;
 	min-block-size: 2.75rem;
+}
+
+.bonniestar-art-navigation .bonniestar-art-works-menu-link,
+.bonniestar-art-navigation .bonniestar-art-about-menu-link {
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
 }
 
 .bonniestar-art-navigation .wp-block-navigation__responsive-container-open,
@@ -381,6 +393,7 @@ Tags: full-site-editing
 	}
 
 	.wp-block-group.bonniestar-art-header {
+		grid-template-columns: minmax(0, 1fr) auto auto;
 		gap: var(--wp--preset--spacing--20);
 	}
 
@@ -389,8 +402,10 @@ Tags: full-site-editing
 	}
 
 	.bonniestar-art-navigation {
-		order: 1;
+		grid-column: 3;
+		grid-row: 1;
 	}
+	.bonniestar-art-header-actions { grid-column: 2; grid-row: 1; }
 
 	.bonniestar-art-header .bonniestar-art-navigation .bonniestar-art-language-switcher-mobile {
 		display: flex;
@@ -403,16 +418,18 @@ Tags: full-site-editing
 		gap: 0;
 	}
 
-	.bonniestar-art-header .bonniestar-art-navigation .is-menu-open .bonniestar-art-about-menu-link {
+	.bonniestar-art-header .bonniestar-art-navigation .is-menu-open .bonniestar-art-about-menu-link,
+	.bonniestar-art-header .bonniestar-art-navigation .is-menu-open .bonniestar-art-works-menu-link {
 		flex-basis: 100%;
 		justify-content: flex-end;
 		margin-block-end: var(--wp--preset--spacing--40);
 	}
 
 	.bonniestar-art-header .bonniestar-art-navigation .is-menu-open .bonniestar-art-language-switcher-mobile a {
-		inline-size: var(--wp--custom--header--control-inline-size);
+		inline-size: 2.75rem;
 		min-block-size: 2.75rem;
 		justify-content: center;
+		font-size: var(--wp--preset--font-size--small);
 	}
 
 	.bonniestar-art-navigation .wp-block-navigation__responsive-container-open {
@@ -446,9 +463,143 @@ Tags: full-site-editing
 	}
 }
 
+/* Artwork pages share the site's wrapper and image-viewer rhythm. */
+.artwork-viewer { padding-block: var(--wp--preset--spacing--40); }
+.artwork-viewer .artwork-viewer__toolbar { max-inline-size: var(--wp--style--global--wide-size); }
+.artwork-viewer [hidden] { display: none !important; }
+.artwork-viewer__toolbar,
+.artwork-viewer__controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+.artwork-viewer__controls > * {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-inline-size: 2.75rem;
+	min-block-size: 2.75rem;
+	padding: 0.25rem;
+	border: 1px solid currentColor;
+	border-radius: 0.25rem;
+	background: transparent;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	font-size: 1.5rem;
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+}
+.artwork-viewer__controls > *:hover {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--surface);
+}
+.artwork-viewer__body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: "title" "image" "thumbnails" "description";
+	gap: var(--wp--preset--spacing--40);
+}
+.artwork-viewer__body > * { margin-block: 0; min-inline-size: 0; }
+.artwork-viewer__title {
+	grid-area: title;
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	line-height: 1.25;
+}
+.artwork-viewer__description { grid-area: description; }
+.artwork-viewer__stage {
+	block-size: 72dvh;
+	min-block-size: 16rem;
+	align-self: start;
+	position: relative;
+}
+.artwork-viewer__stage .artwork-viewer__image {
+	display: block;
+	inline-size: auto;
+	block-size: auto;
+	max-inline-size: 100%;
+	max-block-size: 100%;
+	object-fit: contain;
+	margin: 0;
+}
+.artwork-viewer__original { align-self: end; }
+.artwork-viewer__thumbnails {
+	grid-area: thumbnails;
+	display: flex;
+	gap: 0.5rem;
+	padding: 0.25rem;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.artwork-viewer__thumbnails a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	flex: 0 0 4.5rem;
+	inline-size: 4.5rem;
+	block-size: 4.5rem;
+	padding: 0.25rem;
+	border: 2px solid transparent;
+}
+.artwork-viewer__thumbnails a:hover { border-color: var(--wp--preset--color--ink); }
+.artwork-viewer__thumbnails a[aria-current="true"] { border-color: var(--wp--preset--color--accent); }
+.artwork-viewer__thumbnails img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+}
+.bonniestar-art-about-intro { align-items: start; }
+.bonniestar-art-about-title {
+	max-inline-size: none;
+	margin-block-start: 0;
+	text-wrap: initial;
+}
+.bonniestar-art-about .bonniestar-art-about-exhibitions-title {
+	font-size: var(--wp--preset--font-size--large);
+}
+.bonniestar-art-about-intro img { display: block; inline-size: 100%; block-size: auto; }
+.bonniestar-art-exhibitions.wp-block-gallery.has-nested-images {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--30);
+}
+.bonniestar-art-exhibitions.wp-block-gallery.has-nested-images figure.wp-block-image {
+	flex: 0 0 calc((100% - 2 * var(--wp--preset--spacing--30)) / 3);
+	min-inline-size: 0;
+	margin: 0;
+}
+.bonniestar-art-exhibitions.wp-block-gallery figure.wp-block-image a { display: block; inline-size: 100%; }
+.bonniestar-art-exhibitions.wp-block-gallery figure.wp-block-image img {
+	inline-size: 100%;
+	max-inline-size: none;
+	block-size: 12rem;
+	object-fit: contain;
+}
+.bonniestar-art-exhibitions.wp-block-gallery figure.wp-block-image figcaption { display: none; }
+
+@media (max-width: 37.5rem) {
+	.bonniestar-art-exhibitions.wp-block-gallery.has-nested-images figure.wp-block-image {
+		flex-basis: calc((100% - var(--wp--preset--spacing--30)) / 2);
+	}
+}
+
 /* Desktop: full navigation and three masonry columns. */
 @media (min-width: 60rem) {
-	.bonniestar-art-header .bonniestar-art-navigation:not(.has-about-link) { display: none; }
+	.artwork-viewer__body {
+		grid-template-columns: minmax(13rem, 23%) minmax(0, 1fr) 5.5rem;
+		grid-template-rows: auto 1fr;
+		grid-template-areas: "title image thumbnails" "description image thumbnails";
+	}
+	.artwork-viewer__thumbnails {
+		flex-direction: column;
+		align-items: center;
+		align-self: start;
+		max-block-size: 72dvh;
+	}
 
 	.bonniestar-art-portfolio-query .bonniestar-art-masonry {
 		column-count: 3;

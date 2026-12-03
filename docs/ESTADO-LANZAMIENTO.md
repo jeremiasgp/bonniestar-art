@@ -1,114 +1,108 @@
-# Bonnie Star: candidato para revisión
+# Bonnie Star: actualización editorial y páginas de obras
 
-## Implementación
+Estado local del 2 de diciembre de 2026. Tema 1.8.0 y plugin 1.4.0.
 
-- Se conserva el tema de bloques y el plugin propios, sin dependencias nuevas.
-- Interfaz ES/EN mediante catálogos gettext locales, incluidos administrador,
-  lightbox, contacto y SEO. Los `.po` son editables; `npm run translations:build`
-  valida cobertura/placeholders y genera los `.mo` estándar. Francés sigue visible
-  por decisión editorial; sus textos actuales conservan el respaldo existente.
-- `Ajustes → SEO del sitio` permite editar título, descripción e imagen de la
-  portada por idioma, y elegir la página About correspondiente. Los valores
-  iniciales ES/EN son los del documento de lanzamiento aprobado. Francés no
-  recibe textos artísticos inventados.
-- Open Graph y X Cards usan los datos aprobados del administrador y las imágenes
-  destacadas existentes en páginas/fichas. Sin una imagen de portada elegida no se
-  inventa una imagen de redes ni se usa un favicon como reemplazo.
-- Se mantiene el canonical nativo de páginas/fichas. La portada y la paginación
-  tienen canonical propio. Hreflang sigue a cargo de Polylang; sitemap y robots,
-  de WordPress. No se agregan servicios ni otro plugin de SEO.
-- About ES/EN son páginas nativas enlazadas como traducciones, **en borrador**.
-  No se muestran enlaces públicos hasta publicar la página del idioma actual.
-  Se puede insertar retrato, biografía y statement con bloques Imagen, Párrafo y
-  Encabezado. Un PDF futuro puede usar Archivo; no hay secciones vacías públicas.
-- Se respeta el alt editorial de la biblioteca, con preferencia por el adjunto
-  traducido si existe. Sin alt se conserva el respaldo anterior; no se inventan
-  descripciones de imágenes.
-- About es una página nativa de WordPress por idioma y se enlaza desde el menú
-  principal de escritorio y móvil cuando está publicada. El footer muestra
-  únicamente la descripción corta. El contacto permanece en el header.
-- El lightbox muestra un spinner CSS durante la carga; el texto localizado sigue
-  disponible para lectores de pantalla. Con movimiento reducido el aro es estático.
-  Los errores siguen siendo visibles y conservan el enlace a la imagen original.
-- Las candidatas responsive de la grilla siguen los tokens de columnas, márgenes
-  y separación. La primera imagen se carga sin lazy loading y con prioridad alta;
-  el resto conserva la carga diferida. No se recomprimen originales.
+## Contenido incorporado
 
-## Preparación local
+- Se cotejaron los títulos de `descripciones.doc` con las 17 obras existentes.
+  Cada obra tiene ahora título y descripción en español, inglés y francés:
+  51 entradas publicadas, agrupadas con Polylang. Se mantienen los IDs y las
+  URLs españolas, las medidas, las imágenes compartidas y el orden manual.
+  Las medidas se guardan en centímetros para todos los idiomas. La interfaz
+  inglesa las convierte a pulgadas (`in`), conservando el orden de los ejes,
+  redondeadas a dos decimales y señaladas con `≈`. Español y francés conservan
+  centímetros. La conversión utiliza 1 in = 2,54 cm; no modifica la base.
+- Los soportes y técnicas se toman del documento; no se agregan fechas, precios
+  ni disponibilidad. Las tres Gracias no especifica técnica: se mantiene vacía.
+- About utiliza las tres versiones de `about.doc`, cinco párrafos y cinco
+  exposiciones/premios por idioma. Son páginas nativas publicadas y enlazadas en
+  el menú: ES 191, EN 192 y FR 311. El título «Sobre mí», con
+  sus traducciones «About me» y «À propos de moi», está en la columna de biografía, a la derecha de la
+  foto. La plantilla nativa `artist-about` evita duplicarlo encima del contenido.
+  Todo el contenido es editable con bloques. El menú está centrado en escritorio,
+  con «Obras» y «Sobre mí», traducidos por idioma. Los selectores nativos muestran
+  ES, US y FR en lugar de banderas, ocultando el idioma actual y manteniendo URLs,
+  hreflang y el selector móvil dentro del menú. El encabezado de exposiciones
+  tiene menor tamaño que H1.
+- `About.jpg` acompaña la biografía. Debajo de las exposiciones hay tres
+  miniaturas originales más `cafedemonta.jpg` y `expo2025.jpg`: cinco imágenes
+  con enlaces a sus versiones completas y leyendas localizadas. El
+  lightbox sencillo conserva controles, teclado y devolución del foco.
+  La leyenda está centrada dentro del contenedor de imagen; el nombre accesible
+  del visor no se muestra como encabezado visual.
+- La portada enlaza las páginas individuales de Obras. El visor de cada página
+  conserva título/descripción a la izquierda, imagen central y miniaturas a la
+  derecha. En móvil: título, imagen, miniaturas y descripción. Incluye la imagen
+  principal y todos sus detalles, controles, spinner, movimiento reducido y
+  recuperación ante errores. El header y el footer forman parte de la página.
+  El contenedor de imagen conserva su altura al navegar entre miniaturas,
+  durante la carga y al mostrar imágenes de diferentes proporciones.
+- Open Graph y X Cards de portada/About utilizan la foto del atelier. Las 51
+  fichas utilizan su imagen destacada completa. Se reutiliza el SEO existente,
+  el canonical nativo y hreflang de Polylang.
+- Los catálogos gettext cubren español, inglés y francés en el frontend y en
+  las pantallas propias del administrador. Los `.po` se compilan con
+  `npm run translations:build`. La descripción corta del footer tiene sus
+  traducciones nativas en Polylang.
 
-Se respaldó la base antes de modificar contenido en `.cache/launch/before-launch.sql`.
-En el entorno local, la indexación quedó desactivada, los ejemplos predeterminados
-«Hello world!» y «Sample Page» fueron enviados a la papelera, y se crearon los
-borradores About. No se cambió el hosting ni se eliminaron datos de francés.
+## Observaciones editoriales
 
-Herramienta repetible, solo local y con ejecución explícita:
+Los siguientes títulos están en el documento, pero no tienen una obra existente
+con la cual vincularlos. No se crearon fichas incompletas:
 
-```text
-npm run wp -- eval-file /var/www/html/wp-content/plugins/bonniestar-art-plugin/tools/prepare-launch.php apply
-```
+- Muchos juegos, un solo destino.
+- Mujer con Hámster.
+- Mujer con Golondrinas.
 
-No publica About ni sobrescribe páginas existentes. No ejecutar sobre producción.
+Se preservó la redacción suministrada, incluidas estas diferencias que conviene
+revisar editorialmente:
 
-## Pendientes editoriales
+- Chica con hurón: español indica lienzo; inglés/francés indican cartón
+  entelado. El párrafo inglés comienza con un fragmento de oración.
+- About presenta la exposición de 2026 como vigente; el afiche suministrado
+  anuncia enero a marzo. La leyenda del afiche utiliza sus fechas impresas.
+- Los alt de las obras usan los títulos traducidos cuando el alt anterior era
+  solamente el título español. Se conservan los alt descriptivos editoriales.
+  Una revisión descriptiva de accesibilidad de cada detalle sigue siendo una
+  mejora editorial posible.
 
-El sitio **no está aprobado para publicación pública** hasta completar o aceptar
-explícitamente los pendientes siguientes:
+Estas observaciones no impiden revisar las 17 obras actuales; no se inventaron
+datos para resolverlas.
 
-| Contenido | Pendiente |
-| --- | --- |
-| About ES | Biografía y statement aprobados; retrato y alt si se incluye |
-| About EN | Versiones aprobadas de esos textos; publicar cuando estén listas |
-| Portada ES/EN | Seleccionar la imagen de redes aprobada en Ajustes → SEO del sitio |
-| Obras | Aprobar título inglés o conservación del original por cada pieza |
-| Imágenes | Revisar alternativas descriptivas ES/EN de las 17 principales y 43 detalles |
-| Descripción corta | Aprobar la traducción inglesa en Idiomas → Traducciones |
-| Francés | Continúa visible con respaldo; sus traducciones editoriales no se consideran completas |
+## Importación y respaldo
 
-Las 17 obras conservan títulos, dimensiones y orden. Técnica y descripción siguen
-vacías donde la fuente no las especificaba. Confirmarlas es opcional; no se infiere
-óleo/acrílico ni se crean años, disponibilidad, soportes o precios.
+La base anterior está guardada en
+`.cache/before-editorial-1796230760327/database.sql`.
+Los documentos originales no se modificaron. Los nuevos medios viven en el
+volumen de uploads de WordPress; no se copian dentro del tema ni del plugin.
 
-Títulos a revisar:
-
-- Oda a la gran desconexión
-- Las tres musas de la desesperación
-- Soñando con Kingslanding
-- Frío ruso
-- Estudio de los colores cuaternarios y pardos
-- Cersei Lannister
-- Imagen del Paraíso
-- La Doncella
-- Las tres Gracias
-- Reina Roja, Blanca y Negra
-- Rosas de la Candelaria
-- Chica con hurón
-- Mujer con gato
-- Niña con un conejo de las nieves
-- Mujer con faisán verde
-- Mujer con ardilla blanca
-- Chica con perro
-
-No se crearon traducciones ficticias de esas obras. El catálogo en inglés sigue
-mostrando los originales cuando falta una traducción publicada, según el respaldo
-ya existente. Se pueden agregar traducciones en el editor de Obras sin duplicar
-archivos de imagen; el orden manual se comparte.
+`tools/import-editorial.php` es una herramienta explícita de WP-CLI, habilitada
+únicamente en el entorno local. Recibe el manifiesto editorial JSON y un
+directorio de medios de solo lectura. Valida las coincidencias antes de escribir,
+reutiliza las traducciones y adjuntos por ID/marcador y evita reimportar obras
+sin cambios de texto. El manifiesto extraído y el informe de esta ejecución
+están en `.cache/editorial-manifest.json` y `.cache/editorial-import-report.json`.
+No ejecutarla en producción ni como parte del arranque del plugin.
 
 ## Verificación
 
-Comprobado en esta preparación:
-
-- Verificación estática, 16 pruebas Node, PHP lint, WPCS y verificación de WordPress.
-- Pruebas de lanzamiento, Obras, orden, medios e integración del lightbox.
-- Chrome: ES/EN/FR a 1440, 768, 390 y 320 px; 17 obras por idioma, un canonical,
-  `noindex`, navegación localizada y consola sin excepciones JavaScript.
-- Editor de bloques sin bloques inválidos; vista previa del borrador About y
-  pantalla SEO con campos por idioma, nonce y selector de medios nativo.
-- HTTP 200 para las 17 fichas y las 60 imágenes principales/detalles.
-- 420 versiones de imagen legibles, 378 WebP, dimensiones y originales conservados.
-- Spinner con carga lenta, navegación rápida, errores y movimiento reducido;
-  contacto con copia real al portapapeles y confirmación solo accesible.
-- Muestreo local de carga sin throttling: LCP entre aproximadamente 0,33 y 0,94 s
-  y CLS 0 en las doce observaciones. No es una medición de campo ni de INP.
+- `npm run translations:build`: cobertura y placeholders EN/FR completos.
+- `npm run verify:static`, `npm test` (16 pruebas), `npm run verify`:
+  estructura, Composer lock, PHP lint, WPCS, WordPress y respuesta HTTP.
+- Pruebas locales `launch.php`, `artworks.php`, `order.php`, `media.php` e
+  `integration.php`: correctas; los fixtures temporales se eliminan al finalizar.
+- Comparación de la base con las fuentes: prosa completa de las 51 entradas,
+  tres biografías y exposiciones, relaciones de traducción, imágenes y orden
+  compartidos; ninguna diferencia de medidas respecto del documento.
+- HTTP 200 en 57 páginas: 51 obras, tres About y tres portadas. Idioma, canonical
+  único e imagen completa de Open Graph/X verificados en todas.
+- Chrome: páginas reales ES/EN/FR, 17 tarjetas por idioma, navegación a singles,
+  selección de detalles y About. Layout del single comprobado a 1440, 960, 768,
+  430, 390 y 320 px; sin desbordamiento horizontal. About comprobado en desktop
+  y móvil; todos sus bloques son válidos en el editor nativo.
+- Prueba independiente en Chrome: lightbox normal/sencillo y visor de página,
+  spinner, errores, recuperación, solicitudes fuera de orden, teclado, foco,
+  exclusiones y límites responsive. Sin dependencias adicionales.
 
 ```text
 npm run translations:build
@@ -119,28 +113,21 @@ npm run wp -- eval-file /var/www/html/wp-content/plugins/bonniestar-art-plugin/t
 npm run wp -- eval-file /var/www/html/wp-content/plugins/bonniestar-art-plugin/tests/artworks.php
 npm run wp -- eval-file /var/www/html/wp-content/plugins/bonniestar-art-plugin/tests/order.php
 npm run wp -- eval-file /var/www/html/wp-content/plugins/bonniestar-art-plugin/tests/media.php
+npm run wp -- eval-file /var/www/html/wp-content/plugins/bonniestar-art-plugin/tests/integration.php
 node --experimental-websocket wp-content/plugins/bonniestar-art-plugin/tests/browser.mjs "C:/Program Files/Google/Chrome/Application/chrome.exe"
 ```
 
-`launch.php`, `artworks.php` y `order.php` usan fixtures locales y los eliminan al
-terminar; nunca deben ejecutarse sobre la base de producción. La prueba del
-lightbox usa un servidor y medios sintéticos independientes.
+Las pruebas locales no equivalen a validación de HTTPS, cachés o rendimiento del
+hosting ni a una auditoría completa con lector de pantalla. La indexación local
+sigue deshabilitada; se debe revisar su valor al publicar.
 
-Los controles en navegador no equivalen a una certificación completa WCAG. Quedan
-pendientes revisión con lector de pantalla real, métricas de campo (LCP/INP/CLS),
-HTTPS y pruebas en el hosting. Las mediciones locales no predicen el rendimiento
-con tráfico público. No se habilita indexación para comprobar el sitemap: con
-`blog_public=0`, su desactivación nativa es deliberada.
+## Entrega
 
-## Entrega y autorización
+Esta actualización necesita código, medios y base: `release:code` solo no
+traslada los textos, las páginas ni las relaciones de idiomas. Preparar con
+`npm run release:prepare -- --url https://bonniestar.art` y seguir
+[PUBLICACION.md](PUBLICACION.md), sección de actualización editorial con base.
+El paquete es privado e incluye cuentas y hashes de contraseñas.
 
-`release:prepare` exige noindex en el entorno local y produce un candidato marcado
-`review-candidate`. Su manifiesto enumera imágenes de redes y About pendientes.
-Mantener una pausa de edición mientras se exporta base y archivos.
-
-La evaluación de `Person`/`WebSite` quedó documentada: hay datos verificados para
-un esquema básico, pero no es un requisito de la primera versión y no se añadió
-JSON-LD. `VisualArtwork` extendido, PDF y campos adicionales continúan opcionales.
-Las URLs permanentes de Obras ya existen; no se reimplementan.
-
-Commit, tag, despliegue e indexación pública requieren autorización separada.
+No se realizó commit, tag, push ni despliegue. La publicación requiere la
+revisión y autorización del usuario.

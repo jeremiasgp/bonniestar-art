@@ -24,12 +24,18 @@ $bonniestar_art_nav        = array(
 	),
 );
 $bonniestar_art_about_link = array(
-	'label'     => __( 'Sobre la artista', 'bonniestar-art-theme' ),
+	'label'     => __( 'Sobre mí', 'bonniestar-art-theme' ),
 	'url'       => $bonniestar_art_about,
 	'kind'      => 'post-type',
 	'type'      => 'page',
 	'id'        => $bonniestar_art_about ? absint( \Bonniestar_Art_Plugin\seo_settings()['about_page'] ) : 0,
 	'className' => 'bonniestar-art-about-menu-link',
+);
+$bonniestar_art_works_link = array(
+	'label'     => __( 'Obras', 'bonniestar-art-theme' ),
+	'url'       => $bonniestar_art_home_url,
+	'kind'      => 'custom',
+	'className' => 'bonniestar-art-works-menu-link',
 );
 ?>
 <!-- wp:group {"align":"wide","className":"bonniestar-art-header","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
@@ -41,14 +47,15 @@ $bonniestar_art_about_link = array(
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
-	<!-- wp:group {"className":"bonniestar-art-header-actions","layout":{"type":"flex","flexWrap":"nowrap"}} -->
-	<div class="wp-block-group bonniestar-art-header-actions">
 		<!-- wp:navigation <?php echo wp_json_encode( $bonniestar_art_nav ); ?> -->
+			<!-- wp:navigation-link <?php echo wp_json_encode( $bonniestar_art_works_link ); ?> /-->
 			<?php if ( $bonniestar_art_about ) : ?>
 				<!-- wp:navigation-link <?php echo wp_json_encode( $bonniestar_art_about_link ); ?> /-->
 			<?php endif; ?>
-			<!-- wp:polylang/navigation-language-switcher {"layout":"horizontal","show_labels":"","show_flags":true,"hide_current":true,"hide_if_no_translation":false,"flag_width":"22px","className":"bonniestar-art-language-switcher bonniestar-art-language-switcher-mobile"} /-->
+			<!-- wp:polylang/navigation-language-switcher {"layout":"horizontal","show_labels":"codes","show_flags":false,"hide_current":true,"hide_if_no_translation":false,"className":"bonniestar-art-language-switcher bonniestar-art-language-switcher-mobile"} /-->
 		<!-- /wp:navigation -->
+	<!-- wp:group {"className":"bonniestar-art-header-actions","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+	<div class="wp-block-group bonniestar-art-header-actions">
 		<!-- wp:group {"className":"bonniestar-art-header-contact","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 		<div class="wp-block-group bonniestar-art-header-contact">
 		<!-- wp:social-links {"className":"is-style-logos-only bonniestar-art-social","layout":{"type":"flex","flexWrap":"nowrap"}} -->
@@ -72,7 +79,7 @@ $bonniestar_art_about_link = array(
 		<!-- /wp:html -->
 		</div>
 		<!-- /wp:group -->
-		<!-- wp:polylang/language-switcher {"layout":"horizontal","show_labels":"","show_flags":true,"hide_current":true,"hide_if_no_translation":false,"flag_width":"22px","className":"bonniestar-art-language-switcher bonniestar-art-language-switcher-desktop"} /-->
+		<!-- wp:polylang/language-switcher {"layout":"horizontal","show_labels":"codes","show_flags":false,"hide_current":true,"hide_if_no_translation":false,"className":"bonniestar-art-language-switcher bonniestar-art-language-switcher-desktop"} /-->
 	</div>
 	<!-- /wp:group -->
 </div>

@@ -106,6 +106,51 @@ no al espacio total del backup.
 
 ## Actualizaciones posteriores y GitHub
 
+### Actualización editorial con reemplazo de base
+
+La actualización de diciembre de 2026 incorpora descripciones ES/EN/FR, páginas
+About publicadas, seis medios nuevos y las relaciones de Polylang. Necesita
+el paquete completo:
+
+```text
+npm run release:prepare -- --url https://bonniestar.art
+```
+
+1. Antes de publicar, respaldar **la base y los archivos actuales de Hostinger**.
+   Comparar cualquier edición realizada en producción desde la migración: la
+   importación completa reemplaza contenido, usuarios y opciones con la copia
+   local. No conserva automáticamente cambios exclusivos del hosting. No
+   importar la base mientras existan cambios de producción sin reconciliar.
+2. Transferir `site-files.tar.gz` y todos los `media-*.tar.gz`, extraerlos desde
+   la raíz del dominio y permitir reemplazar los archivos incluidos. Conservar
+   el core, `wp-config.php`, las credenciales de MySQL y las reglas del hosting.
+   No reemplazar ni borrar toda la carpeta `wp-content`.
+3. Importar `database-production.sql.gz` en phpMyAdmin siguiendo la estrategia
+   de base de la primera publicación. Preferir una base nueva y conservar la
+   anterior para poder volver atrás. Comprobar el prefijo del manifiesto. Si se
+   reutiliza una base, hacer primero su respaldo: las tablas incluidas en el SQL
+   serán reemplazadas. Importar sin revisar tablas existentes de otras
+   instalaciones o plugins puede dejar opciones/tablas ajenas a esta entrega.
+4. La exportación ya sustituye las URLs locales, también dentro de datos
+   serializados, por `https://bonniestar.art`. No hacer reemplazos manuales sobre
+   el SQL ni ejecutar el importador editorial local en el servidor.
+5. Ingresar con una cuenta incluida en la base importada y revisar la cuenta y
+   correo administrativos. Guardar Enlaces permanentes y vaciar las cachés.
+   Verificar 17 obras en cada idioma, singles con menú, miniaturas y spinner,
+   tres About en el menú y su lightbox con leyendas. Comprobar las imágenes de
+   redes en portada, About y obras. Las plataformas pueden conservar su propia
+   caché de vistas previas aunque los metadatos ya estén actualizados.
+6. Revisar **Ajustes → Lectura**: la copia local se exporta con indexación
+   deshabilitada. Mantener o habilitar la indexación según el estado público
+   previsto; revisar también cualquier pantalla de construcción del hosting.
+   Retirar los archivos de entrega del directorio público al terminar.
+
+El SQL es privado: importarlo directamente mediante phpMyAdmin; no guardarlo en
+`public_html`, GitHub ni otra ubicación pública. No se ejecuta ninguna acción
+remota al generar el paquete.
+
+### Actualizaciones de código
+
 Para preparar solo código, sin importar otra vez la base ni uploads:
 
 ```text

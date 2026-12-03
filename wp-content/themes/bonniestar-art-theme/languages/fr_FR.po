@@ -1,0 +1,26 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Obras"
+msgstr "Œuvres"
+
+msgid "Bonnie Star — Inicio"
+msgstr "Bonnie Star — Accueil"
+
+msgid "Copiado"
+msgstr "Copié"
+
+msgid "Copiar correo"
+msgstr "Copier l’adresse e-mail"
+
+msgid "Correo electrónico"
+msgstr "Adresse e-mail"
+
+msgid "No se pudo copiar. Seleccioná el correo para copiarlo manualmente."
+msgstr "Impossible de copier. Sélectionnez l’adresse e-mail pour la copier manuellement."
+
+msgid "Próximamente, nuevas obras."
+msgstr "De nouvelles œuvres prochainement."
+
+msgid "Sobre mí"
+msgstr "À propos de moi"

@@ -24,7 +24,7 @@ foreach ( get_option( 'active_plugins', array() ) as $plugin_file ) {
 	);
 }
 $editorial_pending = array();
-foreach ( array( 'es', 'en' ) as $language ) {
+foreach ( seo_languages() as $language ) {
 	$seo_settings = seo_settings( $language );
 	if ( ! $seo_settings['image'] ) {
 		$editorial_pending[] = 'homepage-sharing-image-' . $language;
